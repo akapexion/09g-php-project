@@ -22,16 +22,25 @@ include("./base/header.php");
                         </tr>
                     </thead>
                     <tbody>
+
+                        <?php
+                            $select_query = "SELECT * FROM features";
+                            $execute = mysqli_query($connection, $select_query);
+                            while($display_feature = mysqli_fetch_array($execute)){
+                        ?>
                         <tr>
-                            <th scope="row">1</th>
-                            <td>John</td>
-                            <td>Doe</td>
-                            <td>jhon@email.com</td>
+                            <th scope="row"><?php echo $display_feature['feature_id'] ?></th>
+                            <td><?php echo $display_feature['feature_title'] ?></td>
+                            <td><?php echo $display_feature['feature_description'] ?></td>
+                            <td><?php echo $display_feature['feature_tag'] ?></td>
                             <td>
-                                <a href="" class="btn btn-sm btn-info">Edit</a>
+                                <a href="./update_feature.php?id=<?php echo $display_feature['feature_id']?>" class="btn btn-sm btn-info">Edit</a>
                                 <a href="" class="btn btn-sm btn-primary">Delete</a>
                             </td>
                         </tr>
+                        <?php
+                        }
+                        ?>
 
                     </tbody>
                 </table>
