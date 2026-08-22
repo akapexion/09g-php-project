@@ -54,3 +54,8 @@ if(isset($_POST['add_feature'])){
 
     </div>
 </div>
+
+
+<?php
+include("base/footer.php");
+?>
