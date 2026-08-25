@@ -1,5 +1,17 @@
 <?php
 include("./base/header.php");
+
+if(isset($_GET['delete_feature'])){
+    $delete_query = "DELETE FROM features WHERE feature_id = $_GET[delete_feature]";
+    $execute = mysqli_query($connection, $delete_query);
+
+    echo "<script>
+        location.assign('features.php');
+    </script>";
+}
+
+
+
 ?>
 
 <div class="container-fluid pt-4 px-4">
@@ -35,7 +47,7 @@ include("./base/header.php");
                             <td><?php echo $display_feature['feature_tag'] ?></td>
                             <td>
                                 <a href="./update_feature.php?id=<?php echo $display_feature['feature_id']?>" class="btn btn-sm btn-info">Edit</a>
-                                <a href="" class="btn btn-sm btn-primary">Delete</a>
+                                <a href="?delete_feature=<?php echo $display_feature['feature_id']?>" class="btn btn-sm btn-primary">Delete</a>
                             </td>
                         </tr>
                         <?php
