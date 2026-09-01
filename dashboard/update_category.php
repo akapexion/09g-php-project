@@ -1,6 +1,14 @@
 <?php
 include("base/header.php");
 
+if(!isset($_SESSION['email'])){
+                    echo "
+                        <script>
+                            location.assign('signin.php');
+                        </script>
+                    ";
+                }
+
 if(isset($_POST['update_category'])){
     $title = $_POST['category_name'];
     $description = $_POST['category_description'];

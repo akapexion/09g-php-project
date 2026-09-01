@@ -1,6 +1,14 @@
 <?php
 include("base/header.php");
 
+if(!isset($_SESSION['email'])){
+                    echo "
+                        <script>
+                            location.assign('signin.php');
+                        </script>
+                    ";
+                }
+
 if(isset($_GET['delete_category'])){
     $delete_query = "DELETE FROM categories WHERE category_id = $_GET[delete_category]";
     $execute = mysqli_query($connection, $delete_query);

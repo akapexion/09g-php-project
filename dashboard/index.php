@@ -2,6 +2,14 @@
 
             <?php
                 include("./base/header.php");
+
+                if(!isset($_SESSION['email'])){
+                    echo "
+                        <script>
+                            location.assign('signin.php');
+                        </script>
+                    ";
+                }
             ?>
             <!-- Sale & Revenue Start -->
             <div class="container-fluid pt-4 px-4">

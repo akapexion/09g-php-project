@@ -8,13 +8,27 @@
     $select_query = "SELECT * FROM auth WHERE auth_email = '$useremail' AND auth_password = '$userpassword'";
     $execute = mysqli_query($connection, $select_query);
 
+    $display_auth = mysqli_fetch_array($execute);
+
     $count_auths = mysqli_num_rows($execute);
 
     if($count_auths > 0){
-        echo "<script>alert('Logged in Successfully');</script>";
+
+        $_SESSION['email'] = $display_auth['auth_email'];
+        $_SESSION['password'] = $display_auth['auth_password'];
+
+        echo "<script>
+        
+        alert('Logged in Successfully');
+        location.assign('index.php');
+        </script>";
     }
     else {
-        echo "<script>alert('Incorrect Credentials');</script>";
+        echo "<script>
+        
+        alert('Incorrect Credentials');
+        location.assign('signin.php');
+        </script>";
     }
   }
 ?>
