@@ -14,6 +14,7 @@
 
     if($count_auths > 0){
 
+        $_SESSION['name'] = $display_auth['auth_name'];
         $_SESSION['email'] = $display_auth['auth_email'];
         $_SESSION['password'] = $display_auth['auth_password'];
 
